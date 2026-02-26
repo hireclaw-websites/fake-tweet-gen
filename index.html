@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FakeTweet - Tweet Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" class="logo-icon">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                <h1>FakeTweet Generator</h1>
+            </div>
+            <button class="theme-toggle" id="themeToggle">
+                <svg viewBox="0 0 24 24" class="icon-moon">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg viewBox="0 0 24 24" class="icon-sun">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <!-- Controls Panel -->
+            <aside class="controls-panel">
+                <h2>Tweet Settings</h2>
+                
+                <div class="control-group">
+                    <label>Profile Picture</label>
+                    <div class="avatar-upload">
+                        <input type="file" id="avatarInput" accept="image/*" hidden>
+                        <button class="btn-upload" onclick="document.getElementById('avatarInput').click()">
+                            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            Upload Avatar
+                        </button>
+                        <span class="file-name" id="avatarFileName">No file chosen</span>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label for="nameInput">Display Name</label>
+                    <input type="text" id="nameInput" placeholder="Elon Musk" maxlength="50">
+                </div>
+
+                <div class="control-group">
+                    <label for="handleInput">@Handle</label>
+                    <input type="text" id="handleInput" placeholder="elonmusk" maxlength="15">
+                </div>
+
+                <div class="control-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="verifiedInput">
+                        <span class="checkmark"></span>
+                        Verified Badge
+                    </label>
+                </div>
+
+                <div class="control-group">
+                    <label for="tweetInput">Tweet Text</label>
+                    <textarea id="tweetInput" placeholder="What's happening?" maxlength="280" rows="5"></textarea>
+                    <span class="char-count"><span id="charCount">0</span>/280</span>
+                </div>
+
+                <div class="control-group">
+                    <label for="dateInput">Date & Time</label>
+                    <input type="datetime-local" id="dateInput">
+                </div>
+
+                <div class="control-group">
+                    <label>Stats</label>
+                    <div class="stats-inputs">
+                        <div class="stat-input">
+                            <span class="stat-icon">💬</span>
+                            <input type="number" id="repliesInput" placeholder="0" min="0">
+                            <span>Replies</span>
+                        </div>
+                        <div class="stat-input">
+                            <span class="stat-icon">🔄</span>
+                            <input type="number" id="retweetsInput" placeholder="0" min="0">
+                            <span>Retweets</span>
+                        </div>
+                        <div class="stat-input">
+                            <span class="stat-icon">❤️</span>
+                            <input type="number" id="likesInput" placeholder="0" min="0">
+                            <span>Likes</span>
+                        </div>
+                        <div class="stat-input">
+                            <span class="stat-icon">📊</span>
+                            <input type="number" id="viewsInput" placeholder="0" min="0">
+                            <span>Views</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="showViewsInput" checked>
+                        <span class="checkmark"></span>
+                        Show Views
+                    </label>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-random" id="randomBtn">
+                        <svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                        Randomize
+                    </button>
+                    <button class="btn-reset" id="resetBtn">
+                        <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 12"/></svg>
+                        Reset
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Preview Panel -->
+            <section class="preview-panel">
+                <h2>Preview</h2>
+                
+                <div class="tweet-container" id="tweetContainer">
+                    <div class="tweet">
+                        <!-- Tweet Header -->
+                        <div class="tweet-header">
+                            <div class="avatar">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23e1e8ed'/%3E%3Ccircle cx='50' cy='40' r='20' fill='%23667785'/%3E%3Cellipse cx='50' cy='85' rx='35' ry='25' fill='%23667785'/%3E%3C/svg%3E" alt="Avatar" id="previewAvatar">
+                            </div>
+                            <div class="user-info">
+                                <div class="name-row">
+                                    <span class="display-name" id="previewName">Display Name</span>
+                                    <svg class="verified-badge" id="previewVerified" viewBox="0 0 24 24" style="display: none;">
+                                        <path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91c-1.31.67-2.2 1.91-2.2 3.34s.89 2.67 2.2 3.34c-.46 1.39-.21 2.9.8 3.91s2.52 1.26 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.45 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.22l1.41-1.41 2.13 2.13 4.24-4.24 1.41 1.41-5.05 5.09z"/>
+                                    </svg>
+                                </div>
+                                <span class="handle" id="previewHandle">@handle</span>
+                            </div>
+                            <div class="more-btn">
+                                <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+                            </div>
+                        </div>
+
+                        <!-- Tweet Content -->
+                        <div class="tweet-content">
+                            <p id="previewText">What's happening?</p>
+                        </div>
+
+                        <!-- Tweet Meta -->
+                        <div class="tweet-meta">
+                            <span class="timestamp" id="previewTime">12:30 PM · Feb 27, 2026</span>
+                            <span class="client">· <span class="client-link">Twitter for iPhone</span></span>
+                        </div>
+
+                        <!-- Tweet Stats -->
+                        <div class="tweet-stats" id="tweetStats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="previewReplies">0</span>
+                                <span class="stat-label">Replies</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="previewRetweets">0</span>
+                                <span class="stat-label">Retweets</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="previewLikes">0</span>
+                                <span class="stat-label">Likes</span>
+                            </div>
+                            <div class="stat-item" id="previewViewsItem">
+                                <span class="stat-value" id="previewViews">0</span>
+                                <span class="stat-label">Views</span>
+                            </div>
+                        </div>
+
+                        <!-- Tweet Actions -->
+                        <div class="tweet-actions">
+                            <button class="action-btn reply">
+                                <svg viewBox="0 0 24 24"><path d="M14.046 2.242l-4.148-.01h-.002c-4.374 0-7.8 3.427-7.8 7.802 0 4.098 3.186 7.206 7.465 7.37v3.828c0 .108.044.286.12.403.142.225.384.347.632.347.138 0 .277-.038.402-.118.264-.168 6.473-4.14 8.088-5.506 1.902-1.61 3.04-3.97 3.043-6.312v-.017c-.006-4.367-3.43-7.787-7.8-7.788zm3.787 12.972c-1.134.96-4.862 3.405-6.772 4.643V16.67c0-.414-.335-.75-.75-.75h-.396c-3.66 0-6.318-2.476-6.318-5.886 0-3.534 2.768-6.302 6.3-6.302l4.147.01h.002c3.532 0 6.3 2.766 6.302 6.296-.003 1.91-.942 3.844-2.514 5.176z"/></svg>
+                            </button>
+                            <button class="action-btn retweet">
+                                <svg viewBox="0 0 24 24"><path d="M4.5 3.88l4.432 4.14-1.364 1.46L5.5 7.55V16c0 1.1.896 2 2 2H13v2H7.5c-2.209 0-4-1.79-4-4V7.55L1.432 9.48.068 8.02 4.5 3.88zM16.5 6H11V4h5.5c2.209 0 4 1.79 4 4v8.45l2.068-1.93 1.364 1.46-4.432 4.14-4.432-4.14 1.364-1.46 2.068 1.93V8c0-1.1-.896-2-2-2z"/></svg>
+                            </button>
+                            <button class="action-btn like">
+                                <svg viewBox="0 0 24 24"><path d="M16.697 5.5c-1.222-.06-2.679.51-3.89 2.16l-.805 1.09-.806-1.09C9.984 6.01 8.526 5.44 7.304 5.5c-1.243.07-2.349.78-2.91 1.91-.552 1.12-.633 2.78.479 4.82 1.074 1.97 3.257 4.27 7.129 6.61 3.87-2.34 6.052-4.64 7.126-6.61 1.111-2.04 1.03-3.7.477-4.82-.561-1.13-1.666-1.84-2.908-1.91zm4.187 7.69c-1.351 2.48-4.001 5.12-8.379 7.67l-.503.3-.504-.3c-4.379-2.55-7.029-5.19-8.382-7.67-1.36-2.5-1.41-4.86-.514-6.67.887-1.79 2.647-2.91 4.601-3.01 1.651-.09 3.368.56 4.798 2.01 1.429-1.45 3.146-2.1 4.796-2.01 1.954.1 3.714 1.22 4.601 3.01.896 1.81.846 4.17-.514 6.67z"/></svg>
+                            </button>
+                            <button class="action-btn share">
+                                <svg viewBox="0 0 24 24"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42 5.7-5.7zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="export-actions">
+                    <button class="btn-download" id="downloadBtn">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.59l5.7 5.7-1.41 1.42L13 6.41V16h-2V6.41l-3.3 3.3-1.41-1.42 5.7-5.7zM21 15l-.02 3.51c0 1.38-1.12 2.49-2.5 2.49H5.5C4.11 21 3 19.88 3 18.5V15h2v3.5c0 .28.22.5.5.5h12.98c.28 0 .5-.22.5-.5L19 15h2z"/></svg>
+                        Download Image
+                    </button>
+                    <button class="btn-share" id="shareBtn">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                        Share Tweet
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Made with ❤️ · Not affiliated with X/Twitter</p>
+        </footer>
+    </div>
+
+    <canvas id="exportCanvas" style="display: none;"></canvas>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
